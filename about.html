@@ -3,39 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About · Benjamin Thach</title>
-<meta name="description" content="A little about Benjamin Thach — Why I chose civil engineering, Port Mann Bridge inspiration, hiking, fitness, education at UBC Okanagan, and skills.">
+<title>About — Benjamin Thach</title>
+<meta name="description" content="About Benjamin Thach — Why I chose civil engineering, Port Mann Bridge inspiration, hiking, fitness, UBC Okanagan education, and skills.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FAFAFA;
+    --bg: #F7F5F0;
     --surface: #FFFFFF;
-    --surface-soft: #F3F4F6;
-    --border: #E5E7EB;
-    --border-strong: #111827;
-    --text: #111827;
-    --text-body: #374151;
-    --text-muted: #6B7280;
-    --accent: #206A94;
-    --accent-soft: #E8F3FA;
-    --shadow-sm: 0 4px 16px rgba(17, 24, 39, 0.04);
-    --shadow-md: 0 12px 30px rgba(17, 24, 39, 0.07);
+    --surface-alt: #EFECE6;
+    --ink: #18181B;
+    --ink-soft: #3F3F46;
+    --ink-muted: #71717A;
+    --line: #DCD7CD;
+    --line-strong: #18181B;
+    --accent: #0F766E;
+    --accent-tint: #E6F4F1;
   }
   body.dark {
-    --bg: #0B0F17;
-    --surface: #111827;
-    --surface-soft: #1A2234;
-    --border: #1F2937;
-    --border-strong: #6B7280;
-    --text: #F9FAFB;
-    --text-body: #D1D5DB;
-    --text-muted: #9CA3AF;
-    --accent: #5BA4CF;
-    --accent-soft: #16283D;
-    --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.28);
-    --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.42);
+    --bg: #111215;
+    --surface: #181A1F;
+    --surface-alt: #21242B;
+    --ink: #F4F4F5;
+    --ink-soft: #D4D4D8;
+    --ink-muted: #A1A1AA;
+    --line: #2E323B;
+    --line-strong: #F4F4F5;
+    --accent: #2DD4BF;
+    --accent-tint: #132E2C;
   }
 
   * { box-sizing: border-box; }
@@ -43,452 +39,489 @@
   body {
     margin: 0;
     background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
-    transition: background 0.28s ease, color 0.28s ease;
+    padding-bottom: 96px;
+    transition: background 0.3s ease, color 0.3s ease;
   }
 
-  .scroll-line {
+  .frame-guides {
     position: fixed;
-    top: 0;
-    left: 0;
-    height: 2.5px;
-    width: 0%;
-    background: linear-gradient(90deg, var(--accent), #3B82F6);
-    z-index: 100;
+    inset: 0;
+    max-width: 1180px;
+    margin: 0 auto;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.55;
   }
 
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: color-mix(in srgb, var(--bg) 90%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-in {
-    max-width: 1040px;
+  .masthead {
+    position: relative;
+    z-index: 10;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 16px 24px;
+    padding: 22px 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    border-bottom: 1px solid var(--line);
   }
-  .brand { font-weight: 700; font-size: 17px; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
-  .nav-links { display: flex; gap: 24px; align-items: center; }
-  .nav-links a {
-    position: relative;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-muted);
+  .mast-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.03em;
+    color: var(--ink);
     text-decoration: none;
-    padding: 8px 0;
-    transition: color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
   }
-  .nav-links a:hover, .nav-links a.active { color: var(--text); }
-  .nav-links a.active { font-weight: 600; }
-  .nav-links a.active::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2.5px;
+  .mast-square { width: 12px; height: 12px; background: var(--accent); display: inline-block; }
+  .mast-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-muted); }
+
+  /* Bottom Dock */
+  .dock {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
     border-radius: 999px;
-    background: var(--text);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
   }
-  .nav-actions { display: flex; align-items: center; gap: 12px; }
-  .theme-btn {
-    width: 38px;
-    height: 38px;
+  .dock a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .dock a:hover { color: var(--ink); background: var(--surface-alt); }
+  .dock a.active { background: var(--ink); color: var(--bg); }
+  .dock-sep { width: 1px; height: 18px; background: var(--line); margin: 0 2px; }
+  .dock-theme {
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text-muted);
+    border: none;
+    background: transparent;
+    color: var(--ink);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s, color 0.2s;
-    padding: 0;
   }
-  .theme-btn:hover { background: var(--surface-soft); border-color: var(--border-strong); color: var(--text); }
-  .nav-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 9px 20px;
-    border-radius: 999px;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--bg);
-    background: var(--text);
-    text-decoration: none;
-    transition: opacity 0.2s, transform 0.2s;
+  .dock-theme:hover { background: var(--surface-alt); }
+  @media (max-width: 540px) {
+    .dock { padding: 6px 8px; gap: 2px; }
+    .dock a { padding: 7px 11px; font-size: 12px; }
   }
-  .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
-  @media (max-width: 760px) { .nav-links a.hide-m { display: none; } }
 
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 68px 0; border-bottom: 1px solid var(--border); }
-  section:last-of-type { border-bottom: none; }
-  .eyebrow {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--text-muted);
-    margin-bottom: 8px;
-    text-transform: uppercase;
+  .container {
+    position: relative;
+    z-index: 5;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
   }
-  .page-title {
-    font-family: 'Lato', sans-serif;
-    font-size: clamp(38px, 5vw, 54px);
-    font-weight: 700;
-    color: var(--accent);
-    margin: 0 0 14px;
-    letter-spacing: -0.5px;
-  }
-  .sec-title { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 22px; }
+  @media (max-width: 640px) { .container, .masthead { padding-left: 20px; padding-right: 20px; } }
 
-  .reveal {
+  .anim {
     opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(20px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .reveal.v { opacity: 1; transform: none; }
+  .anim.in { opacity: 1; transform: translateY(0); }
 
-  /* Two-Column Story + Visuals */
-  .story-grid {
+  /* Sticky Sidebar + Editorial Flow */
+  .editorial-layout {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 32px;
-    align-items: start;
+    grid-template-columns: 240px 1fr;
+    gap: 48px;
+    padding-top: 52px;
   }
-  @media (max-width: 840px) { .story-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 880px) { .editorial-layout { grid-template-columns: 1fr; gap: 28px; } }
 
-  .bio-card {
+  .side-index {
+    position: sticky;
+    top: 32px;
+    align-self: start;
+    border: 1px solid var(--line);
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 18px;
-    padding: 32px 36px;
-    box-shadow: var(--shadow-sm);
+    padding: 20px;
   }
-  @media (max-width: 640px) { .bio-card { padding: 24px 20px; } }
-  .bio-card p { font-size: 16px; line-height: 1.75; color: var(--text-body); margin: 0 0 16px; }
-  .bio-card p:last-child { margin-bottom: 0; font-weight: 500; color: var(--text); }
+  @media (max-width: 880px) { .side-index { position: static; } }
 
-  .media-stack { display: flex; flex-direction: column; gap: 18px; }
-  .fig-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 12px;
-    box-shadow: var(--shadow-sm);
-    margin: 0;
+  .side-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    margin-bottom: 14px;
   }
-  .fig-card img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 10px;
-    display: block;
-    background: var(--surface-soft);
+  .side-links { display: flex; flex-direction: column; gap: 8px; }
+  .side-links a {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-left: 2px solid transparent;
+    transition: 0.2s;
   }
-  .fig-card figcaption {
+  .side-links a:hover, .side-links a.active {
+    color: var(--ink);
+    border-left-color: var(--accent);
+    background: var(--surface-alt);
+    font-weight: 600;
+  }
+
+  /* Main Editorial Chapters */
+  .chapter {
+    padding-bottom: 60px;
+    margin-bottom: 60px;
+    border-bottom: 1px solid var(--line);
+  }
+  .chapter:last-child { border-bottom: none; margin-bottom: 0; }
+
+  .chap-tag {
+    font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 8px;
-    text-align: center;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 10px;
   }
+  .chap-h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 4.5vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin: 0 0 22px;
+    line-height: 1.1;
+  }
+  .chap-h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+  }
+  .prose p {
+    font-size: 16.5px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    margin: 0 0 18px;
+  }
+  .prose p:last-child { margin-bottom: 0; }
 
-  /* Beyond Engineering Cards */
-  .beyond-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-  }
-  @media (max-width: 820px) { .beyond-grid { grid-template-columns: 1fr; } }
-  .beyond-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-  }
-  .beyond-card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: var(--shadow-md); }
-  .beyond-photos {
+  /* Two-Up Photo Strip */
+  .photo-pair {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2px;
-    background: var(--border);
+    gap: 20px;
+    margin: 28px 0 0;
+  }
+  @media (max-width: 640px) { .photo-pair { grid-template-columns: 1fr; } }
+
+  .draft-fig {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 10px;
+  }
+  .draft-fig img {
+    width: 100%;
     height: 230px;
+    object-fit: cover;
+    display: block;
+    background: var(--surface-alt);
   }
-  .beyond-photos.single { grid-template-columns: 1fr; }
-  .beyond-photos img { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--surface-soft); }
-  .beyond-body { padding: 26px 28px; }
-  .beyond-body h3 { font-size: 21px; font-weight: 700; margin: 0 0 12px; }
-  .beyond-body p { font-size: 15px; line-height: 1.68; color: var(--text-body); margin: 0 0 12px; }
-  .beyond-body p:last-child { margin-bottom: 0; }
+  .draft-fig figcaption {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    padding-top: 8px;
+  }
 
-  /* Education Card */
-  .edu-card {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+  /* Education Spec Block */
+  .edu-box {
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
+    border: 1px solid var(--line-strong);
     padding: 24px 28px;
-    box-shadow: var(--shadow-sm);
-  }
-  .ub-badge {
-    width: 58px;
-    height: 58px;
-    border-radius: 14px;
-    background: #002145;
-    color: #FFF;
-    font-weight: 800;
-    font-size: 16px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  /* Skills & Involvement Grid */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    justify-content: space-between;
     gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 6px 6px 0px var(--line);
   }
-  @media (max-width: 820px) { .skills-grid { grid-template-columns: 1fr; } }
-  .skill-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 24px 26px;
-    box-shadow: var(--shadow-sm);
-  }
-  .skill-box h3 { font-size: 18px; font-weight: 700; margin: 0 0 14px; color: var(--accent); }
-  .tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tag {
+  .edu-box h3 { font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0 0 4px; }
+  .edu-box p { margin: 0; color: var(--ink-muted); font-size: 14.5px; }
+  .edu-yr {
+    font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
     font-weight: 600;
     padding: 6px 12px;
-    border-radius: 999px;
-    background: var(--surface-soft);
-    border: 1px solid var(--border);
-    color: var(--text);
+    background: var(--accent-tint);
+    color: var(--accent);
+    border: 1px solid var(--accent);
   }
-  .inv-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
-  .inv-title { font-weight: 700; font-size: 15px; color: var(--text); }
-  .inv-role { font-size: 13.5px; color: var(--text-muted); margin-top: 2px; }
 
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 36px 24px;
-    text-align: center;
-    font-size: 13px;
-    color: var(--text-muted);
-    background: var(--surface);
+  /* Skills & Involvement Table Grid */
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
   }
-  footer a { color: var(--text); font-weight: 600; text-decoration: none; }
-  footer a:hover { color: var(--accent); }
+  @media (max-width: 640px) { .matrix-grid { grid-template-columns: 1fr; } }
+
+  .matrix-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 22px 24px;
+  }
+  .matrix-card h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+  .chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .role-table { display: flex; flex-direction: column; gap: 12px; }
+  .role-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14.5px;
+  }
+  .role-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .role-row span:last-child { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-muted); }
 </style>
 </head>
 <body>
-<script>if(localStorage.getItem("bt-theme")==="dark")document.body.classList.add("dark");</script>
-<div class="scroll-line" id="scroll-line"></div>
+<script>if(localStorage.getItem("bt-lay2-theme")==="dark")document.body.classList.add("dark");</script>
+<div class="frame-guides"></div>
 
-<nav>
-  <div class="nav-in">
-    <a class="brand" href="index.html">Benjamin Thach</a>
-    <div class="nav-links">
-      <a class="hide-m" href="index.html">Home</a>
-      <a class="active" href="about.html">About</a>
-      <a class="hide-m" href="project.html">Project Page</a>
-      <a class="hide-m" href="project-reflection.html">Project Reflection</a>
-    </div>
-    <div class="nav-actions">
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
-        <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
-      <a class="nav-cta" href="project.html">APSC 169 Project &rarr;</a>
-    </div>
-  </div>
-</nav>
+<header class="masthead">
+  <a class="mast-brand" href="index.html">
+    <span class="mast-square"></span>
+    <span>BENJAMIN THACH</span>
+  </a>
+  <div class="mast-meta">ABOUT // A LITTLE ABOUT ME</div>
+</header>
 
-<div class="wrap">
-  <!-- 1. WHY DID I CHOOSE ENGINEERING? -->
-  <section id="why-engineering">
-    <div class="reveal">
-      <div class="eyebrow">&mdash; A Little About Me</div>
-      <h1 class="page-title">Why did I choose engineering?</h1>
-    </div>
+<div class="container">
+  <div class="editorial-layout">
+    <!-- Sticky Sidebar Chapter Index -->
+    <aside class="side-index">
+      <div class="side-title">Directory</div>
+      <nav class="side-links" aria-label="Page sections">
+        <a class="active" href="#why-engineering">01. Why Engineering</a>
+        <a href="#hiking">02. Hiking &amp; Exploring</a>
+        <a href="#fitness">03. Sports &amp; Fitness</a>
+        <a href="#education">04. Education</a>
+        <a href="#skills">05. Skills &amp; Experience</a>
+      </nav>
+    </aside>
 
-    <div class="story-grid reveal">
-      <div class="bio-card">
-        <p>Growing up in Surrey, BC, my family frequently drove across the Port Mann Bridge to get to other cities in the Lower Mainland. I remember sitting in my little car seat, staring out the window at the massive steel cables, wondering how they somehow held me and all the other cars above the Fraser River.</p>
-        <p>Years later, I decided to build a bridge of my own for my Grade 12 capstone project. I learned how cables in tension transfer forces to towers in compression. As cool as that was to learn, I was still surprised when I placed three ten-pound weights on a bridge deck made out of foam board and it held. My calculations actually worked! I couldn&rsquo;t wait to show my classmates and teacher. Hearing my teacher say it was one of his favourite capstone projects in a while made me even prouder of what I had built.</p>
-        <p>I like to compare civil engineers to setters in volleyball. A little funny, eh? Everyone watches the spiker score the point, but who set them up? The setter. I see civil engineers in much the same way. The roads we drive on, the bridges we cross, and the buildings we live in are things we often take for granted, yet society wouldn&rsquo;t function without them.</p>
-        <p>As an engineering student at UBC Okanagan, I hope to one day play that role myself.</p>
-      </div>
-
-      <div class="media-stack">
-        <figure class="fig-card">
-          <img src="./photos/port-mann.jpg" alt="Port Mann Bridge spanning the Fraser River">
-          <figcaption>Port Mann Bridge &middot; Image credit: Peace Arch News</figcaption>
-        </figure>
-        <figure class="fig-card">
-          <img src="./photos/bridge-capstone.jpg" alt="Grade 12 Cable-Stayed Bridge Capstone Model">
-          <figcaption>Grade 12 Capstone &middot; Cable-stayed bridge supporting 30 lbs</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. BEYOND ENGINEERING -->
-  <section>
-    <div class="reveal">
-      <div class="eyebrow">&mdash; Beyond Engineering</div>
-      <h2 class="sec-title">Outside the Classroom</h2>
-    </div>
-
-    <div class="beyond-grid">
-      <article class="beyond-card reveal">
-        <div class="beyond-photos">
-          <img src="./photos/hike-trail.jpg" alt="Hiking trail in British Columbia">
-          <img src="./photos/hike-lake.jpg" alt="Alpine glacier lake summit view">
+    <!-- Scrolling Editorial Content -->
+    <main>
+      <!-- 01: Why Engineering -->
+      <section id="why-engineering" class="chapter anim">
+        <div class="chap-tag">01 // MOTIVATION</div>
+        <h1 class="chap-h1">Why did I choose engineering?</h1>
+        <div class="prose">
+          <p>Growing up in Surrey, BC, my family frequently drove across the Port Mann Bridge to get to other cities in the Lower Mainland. I remember sitting in my little car seat, staring out the window at the massive steel cables, wondering how they somehow held me and all the other cars above the Fraser River.</p>
+          <p>Years later, I decided to build a bridge of my own for my Grade 12 capstone project. I learned how cables in tension transfer forces to towers in compression. As cool as that was to learn, I was still surprised when I placed three ten-pound weights on a bridge deck made out of foam board and it held. My calculations actually worked! I couldn&rsquo;t wait to show my classmates and teacher. Hearing my teacher say it was one of his favourite capstone projects in a while made me even prouder of what I had built.</p>
+          <p>I like to compare civil engineers to setters in volleyball. A little funny, eh? Everyone watches the spiker score the point, but who set them up? The setter. I see civil engineers in much the same way. The roads we drive on, the bridges we cross, and the buildings we live in are things we often take for granted, yet society wouldn&rsquo;t function without them.</p>
+          <p style="font-weight:600;color:var(--ink)">As an engineering student at UBC Okanagan, I hope to one day play that role myself.</p>
         </div>
-        <div class="beyond-body">
-          <h3>Hiking &amp; Exploring</h3>
+
+        <div class="photo-pair">
+          <figure class="draft-fig">
+            <img src="./photos/port-mann.jpg" alt="Port Mann Bridge" onerror="this.style.display='none';">
+            <figcaption>FIG 01 &middot; Port Mann Bridge (Credit: Peace Arch News)</figcaption>
+          </figure>
+          <figure class="draft-fig">
+            <img src="./photos/bridge-capstone.jpg" alt="Grade 12 Cable-Stayed Bridge Capstone" onerror="this.style.display='none';">
+            <figcaption>FIG 02 &middot; Grade 12 Capstone Bridge holding 30 lbs</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 02: Hiking & Exploring -->
+      <section id="hiking" class="chapter anim">
+        <div class="chap-tag">02 // BEYOND ENGINEERING</div>
+        <h2 class="chap-h2">Hiking &amp; Exploring</h2>
+        <div class="prose">
           <p>Hiking and I used to have the biggest love-hate relationship ever. My cousin invited me to what seemed like the hardest hike in the world, or maybe that is what a stubborn 12-year-old would think. By the time we reached the summit, I was already calculating how long it&rsquo;d take until we came home.</p>
           <p>Now, that relationship had somehow shifted to an only-love relationship, mostly. There is always a point somewhere along the way up where I always question why I decided to do this, but the moment I reach the summit, I start thinking about my next hike with a better view.</p>
           <p>Growing up in the Lower Mainland, I&rsquo;ve had the opportunity to explore some incredible places, including Mount Cheam, Pump Peak, and Eagle Bluffs. No matter how tiring the journey is, the view is always worth it.</p>
         </div>
-      </article>
 
-      <article class="beyond-card reveal">
-        <div class="beyond-photos single">
-          <img src="./photos/gym.jpg" alt="Weight training dumbbells at the gym">
+        <div class="photo-pair">
+          <figure class="draft-fig">
+            <img src="./photos/hike-trail.jpg" alt="Mountain trail hike" onerror="this.style.display='none';">
+            <figcaption>FIG 03 &middot; Trail ascent in British Columbia</figcaption>
+          </figure>
+          <figure class="draft-fig">
+            <img src="./photos/hike-lake.jpg" alt="Alpine glacier lake view" onerror="this.style.display='none';">
+            <figcaption>FIG 04 &middot; Alpine summit &amp; glacier lake view</figcaption>
+          </figure>
         </div>
-        <div class="beyond-body">
-          <h3>Sports &amp; Fitness</h3>
+      </section>
+
+      <!-- 03: Sports & Fitness -->
+      <section id="fitness" class="chapter anim">
+        <div class="chap-tag">03 // DISCIPLINE &amp; RESET</div>
+        <h2 class="chap-h2">Sports &amp; Fitness</h2>
+        <div class="prose">
           <p>When I&rsquo;m not studying, you&rsquo;ll probably find me at the gym or playing badminton and volleyball.</p>
           <p>The gym is my place to clear my mind. It&rsquo;s where I can put everything on silent, reset, and come back with a fresh mind. Both hiking and weight training have taught me patience and discipline, especially when progress doesn&rsquo;t come as quickly as I&rsquo;d like it to.</p>
-          <p style="font-size:12px;color:var(--text-muted)">Image credit: fitgym.com</p>
         </div>
-      </article>
-    </div>
-  </section>
+        <figure class="draft-fig" style="margin-top:24px;max-width:520px">
+          <img src="./photos/gym.jpg" alt="Gym weight training" onerror="this.style.display='none';">
+          <figcaption>FIG 05 &middot; Weight training (Credit: fitgym.com)</figcaption>
+        </figure>
+      </section>
 
-  <!-- 3. EDUCATION -->
-  <section class="reveal">
-    <div class="eyebrow">&mdash; Academic Background</div>
-    <h2 class="sec-title">Education</h2>
-    <div class="edu-card">
-      <div class="ub-badge">UBC</div>
-      <div>
-        <div class="eyebrow" style="margin-bottom:4px">2026 &ndash; 2030</div>
-        <div style="font-size:20px;font-weight:700;margin-bottom:4px">Bachelor of Applied Science in Engineering</div>
-        <div style="font-size:14.5px;color:var(--text-muted)">University of British Columbia Okanagan</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. SKILLS & EXPERIENCE -->
-  <section class="reveal">
-    <div class="eyebrow">&mdash; Capabilities &amp; Community</div>
-    <h2 class="sec-title">Skills &amp; Experience</h2>
-
-    <div class="skills-grid">
-      <div class="skill-box">
-        <h3>Technical Skills</h3>
-        <div class="tag-wrap">
-          <span class="tag">SolidWorks</span>
-          <span class="tag">CAD</span>
-          <span class="tag">GeoGebra</span>
-          <span class="tag">Excel</span>
-          <span class="tag">Adobe Photoshop</span>
-          <span class="tag">Technical Research</span>
+      <!-- 04: Education -->
+      <section id="education" class="chapter anim">
+        <div class="chap-tag">04 // EDUCATION</div>
+        <h2 class="chap-h2">Academic Path</h2>
+        <div class="edu-box">
+          <div>
+            <h3>University of British Columbia Okanagan</h3>
+            <p>Bachelor of Applied Science in Engineering</p>
+          </div>
+          <span class="edu-yr">2026 &ndash; 2030</span>
         </div>
-      </div>
+      </section>
 
-      <div class="skill-box">
-        <h3>Professional Skills</h3>
-        <div class="tag-wrap">
-          <span class="tag">Teamwork</span>
-          <span class="tag">Adaptability</span>
-          <span class="tag">Determination</span>
-          <span class="tag">Attention to Detail</span>
+      <!-- 05: Skills & Experience -->
+      <section id="skills" class="chapter anim">
+        <div class="chap-tag">05 // CAPABILITIES</div>
+        <h2 class="chap-h2">Skills &amp; Experience</h2>
+
+        <div class="matrix-grid">
+          <div class="matrix-card">
+            <h3>Technical Skills</h3>
+            <div class="chip-list">
+              <span class="chip">SolidWorks</span>
+              <span class="chip">CAD</span>
+              <span class="chip">GeoGebra</span>
+              <span class="chip">Excel</span>
+              <span class="chip">Adobe Photoshop</span>
+              <span class="chip">Technical Research</span>
+            </div>
+          </div>
+
+          <div class="matrix-card">
+            <h3>Professional Skills</h3>
+            <div class="chip-list">
+              <span class="chip">Teamwork</span>
+              <span class="chip">Adaptability</span>
+              <span class="chip">Determination</span>
+              <span class="chip">Attention to Detail</span>
+            </div>
+          </div>
+
+          <div class="matrix-card" style="grid-column:1 / -1">
+            <h3>Work &amp; Community Involvement</h3>
+            <div class="role-table">
+              <div class="role-row"><strong>ODDBALL Workshop</strong><span>Sales Associate</span></div>
+              <div class="role-row"><strong>Learning Buddies</strong><span>Volunteer Tutor</span></div>
+              <div class="role-row"><strong>Gold Buddha Monastery</strong><span>Community Volunteer</span></div>
+            </div>
+          </div>
         </div>
-      </div>
-
-      <div class="skill-box">
-        <h3>Work &amp; Community Involvement</h3>
-        <ul class="inv-list">
-          <li>
-            <div class="inv-title">ODDBALL Workshop</div>
-            <div class="inv-role">Sales Associate</div>
-          </li>
-          <li>
-            <div class="inv-title">Learning Buddies</div>
-            <div class="inv-role">Volunteer Tutor</div>
-          </li>
-          <li>
-            <div class="inv-title">Gold Buddha Monastery</div>
-            <div class="inv-role">Community Volunteer</div>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
+      </section>
+    </main>
+  </div>
 </div>
 
-<footer>
-  Benjamin Thach &middot; <a href="index.html">Home</a> &middot; <a href="about.html">About</a> &middot; <a href="project.html">Project Page</a> &middot; <a href="project-reflection.html">Project Reflection</a>
-</footer>
+<nav class="dock" aria-label="Primary navigation">
+  <a href="index.html">Home</a>
+  <a class="active" href="about.html">About</a>
+  <a href="project.html">Project Page</a>
+  <a href="project-reflection.html">Reflection</a>
+  <span class="dock-sep"></span>
+  <button class="dock-theme" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+    <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+</nav>
 
 <script>
-  const scrollLine = document.getElementById("scroll-line");
-  window.addEventListener("scroll", () => {
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    scrollLine.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + "%";
-  }, { passive: true });
-
   const obs = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add("v");
+        entry.target.classList.add("in");
         obs.unobserve(entry.target);
       }
     });
   }, { threshold: 0.1 });
-  document.querySelectorAll(".reveal").forEach((el, idx) => {
+  document.querySelectorAll(".anim").forEach((el, idx) => {
     el.style.transitionDelay = (idx % 3) * 0.08 + "s";
     obs.observe(el);
   });
+
+  // Sidebar Active Chapter Highlight
+  const chapters = ["why-engineering", "hiking", "fitness", "education", "skills"];
+  const sideLinks = chapters.map(id => document.querySelector(`.side-links a[href="#${id}"]`));
+  window.addEventListener("scroll", () => {
+    const pos = window.scrollY + 180;
+    let current = 0;
+    chapters.forEach((id, idx) => {
+      const el = document.getElementById(id);
+      if (el && pos >= el.offsetTop) current = idx;
+    });
+    sideLinks.forEach((a, idx) => { if (a) a.classList.toggle("active", idx === current); });
+  }, { passive: true });
 
   (function () {
     const btn = document.getElementById("theme-toggle");
     const icon = document.getElementById("theme-icon");
     const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
     const sunSVG = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
-    function applyTheme(isDark) {
-      document.body.classList.toggle("dark", isDark);
-      icon.innerHTML = isDark ? sunSVG : moonSVG;
+    function applyTheme(dark) {
+      document.body.classList.toggle("dark", dark);
+      icon.innerHTML = dark ? sunSVG : moonSVG;
     }
-    applyTheme(localStorage.getItem("bt-theme") === "dark");
+    applyTheme(localStorage.getItem("bt-lay2-theme") === "dark");
     btn.addEventListener("click", () => {
       const next = !document.body.classList.contains("dark");
       applyTheme(next);
-      localStorage.setItem("bt-theme", next ? "dark" : "light");
+      localStorage.setItem("bt-lay2-theme", next ? "dark" : "light");
     });
   })();
 </script>
