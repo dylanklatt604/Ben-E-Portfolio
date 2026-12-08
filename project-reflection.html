@@ -3,39 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Personal Reflection · Benjamin Thach</title>
+<title>Personal Reflection — Benjamin Thach</title>
 <meta name="description" content="Personal Reflection by Benjamin Thach — APSC 169 Modular Electric Bus System.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FAFAFA;
+    --bg: #F7F5F0;
     --surface: #FFFFFF;
-    --surface-soft: #F3F4F6;
-    --border: #E5E7EB;
-    --border-strong: #111827;
-    --text: #111827;
-    --text-body: #374151;
-    --text-muted: #6B7280;
-    --accent: #206A94;
-    --accent-soft: #E8F3FA;
-    --shadow-sm: 0 4px 16px rgba(17, 24, 39, 0.04);
-    --shadow-md: 0 12px 30px rgba(17, 24, 39, 0.07);
+    --surface-alt: #EFECE6;
+    --ink: #18181B;
+    --ink-soft: #3F3F46;
+    --ink-muted: #71717A;
+    --line: #DCD7CD;
+    --line-strong: #18181B;
+    --accent: #0F766E;
+    --accent-tint: #E6F4F1;
   }
   body.dark {
-    --bg: #0B0F17;
-    --surface: #111827;
-    --surface-soft: #1A2234;
-    --border: #1F2937;
-    --border-strong: #6B7280;
-    --text: #F9FAFB;
-    --text-body: #D1D5DB;
-    --text-muted: #9CA3AF;
-    --accent: #5BA4CF;
-    --accent-soft: #16283D;
-    --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.28);
-    --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.42);
+    --bg: #111215;
+    --surface: #181A1F;
+    --surface-alt: #21242B;
+    --ink: #F4F4F5;
+    --ink-soft: #D4D4D8;
+    --ink-muted: #A1A1AA;
+    --line: #2E323B;
+    --line-strong: #F4F4F5;
+    --accent: #2DD4BF;
+    --accent-tint: #132E2C;
   }
 
   * { box-sizing: border-box; }
@@ -43,230 +39,207 @@
   body {
     margin: 0;
     background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
-    transition: background 0.28s ease, color 0.28s ease;
+    padding-bottom: 96px;
+    transition: background 0.3s ease, color 0.3s ease;
   }
 
-  .scroll-line {
+  .frame-guides {
     position: fixed;
-    top: 0;
-    left: 0;
-    height: 2.5px;
-    width: 0%;
-    background: linear-gradient(90deg, var(--accent), #3B82F6);
-    z-index: 100;
+    inset: 0;
+    max-width: 1180px;
+    margin: 0 auto;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.55;
   }
 
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: color-mix(in srgb, var(--bg) 90%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-in {
-    max-width: 1040px;
+  .masthead {
+    position: relative;
+    z-index: 10;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 16px 24px;
+    padding: 22px 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    border-bottom: 1px solid var(--line);
   }
-  .brand { font-weight: 700; font-size: 17px; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
-  .nav-links { display: flex; gap: 24px; align-items: center; }
-  .nav-links a {
-    position: relative;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-muted);
+  .mast-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.03em;
+    color: var(--ink);
     text-decoration: none;
-    padding: 8px 0;
-    transition: color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
   }
-  .nav-links a:hover, .nav-links a.active { color: var(--text); }
-  .nav-links a.active { font-weight: 600; }
-  .nav-links a.active::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2.5px;
+  .mast-square { width: 12px; height: 12px; background: var(--accent); display: inline-block; }
+  .mast-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-muted); }
+
+  .dock {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
     border-radius: 999px;
-    background: var(--text);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
   }
-  .nav-actions { display: flex; align-items: center; gap: 12px; }
-  .theme-btn {
-    width: 38px;
-    height: 38px;
+  .dock a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .dock a:hover { color: var(--ink); background: var(--surface-alt); }
+  .dock a.active { background: var(--ink); color: var(--bg); }
+  .dock-sep { width: 1px; height: 18px; background: var(--line); margin: 0 2px; }
+  .dock-theme {
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text-muted);
+    border: none;
+    background: transparent;
+    color: var(--ink);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s, color 0.2s;
-    padding: 0;
   }
-  .theme-btn:hover { background: var(--surface-soft); border-color: var(--border-strong); color: var(--text); }
-  .nav-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 9px 20px;
-    border-radius: 999px;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--bg);
-    background: var(--text);
-    text-decoration: none;
-    transition: opacity 0.2s, transform 0.2s;
+  .dock-theme:hover { background: var(--surface-alt); }
+  @media (max-width: 540px) {
+    .dock { padding: 6px 8px; gap: 2px; }
+    .dock a { padding: 7px 11px; font-size: 12px; }
   }
-  .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
-  @media (max-width: 760px) { .nav-links a.hide-m { display: none; } }
 
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
-  .reveal {
+  .container {
+    position: relative;
+    z-index: 5;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  @media (max-width: 640px) { .container, .masthead { padding-left: 20px; padding-right: 20px; } }
+
+  .anim {
     opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(20px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .reveal.v { opacity: 1; transform: none; }
+  .anim.in { opacity: 1; transform: translateY(0); }
 
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13.5px;
+  .refl-top { padding: 52px 0 32px; }
+  .bp-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
     font-weight: 600;
-    color: var(--text-muted);
-    text-decoration: none;
-    margin-top: 36px;
-    transition: color 0.2s, transform 0.2s;
-  }
-  .back-link:hover { color: var(--text); transform: translateX(-3px); }
-
-  .refl-head { padding: 26px 0 32px; }
-  .eyebrow {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
     color: var(--accent);
-    margin-bottom: 10px;
-    text-transform: uppercase;
+    margin-bottom: 12px;
   }
-  .refl-title {
-    font-family: 'Lato', sans-serif;
-    font-size: clamp(34px, 5vw, 50px);
+  .refl-h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
     font-weight: 700;
-    color: var(--text);
-    margin: 0 0 12px;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin: 0 0 14px;
   }
-  .refl-sub {
-    font-size: 16px;
-    color: var(--text-muted);
-    line-height: 1.65;
-    margin: 0;
-    max-width: 720px;
-  }
+  .refl-lead { font-size: 17px; line-height: 1.65; color: var(--ink-soft); max-width: 720px; margin: 0; }
 
-  .refl-card {
+  .cinema-box {
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 22px 24px 26px;
-    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--line-strong);
+    padding: 16px;
+    box-shadow: 10px 10px 0px var(--line);
     margin-bottom: 48px;
-    transition: border-color 0.25s, box-shadow 0.25s;
   }
-  .refl-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
-  .refl-video {
+  .cinema-frame {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-    border-radius: 14px;
+    background: #111;
     overflow: hidden;
-    border: 1px solid var(--border);
-    background: #0B0F17;
   }
-  .refl-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-
-  .refl-bullets {
-    list-style: none;
-    padding: 18px 0 0;
-    margin: 22px 0 0;
+  .cinema-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .cinema-bar {
+    padding-top: 12px;
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    border-top: 1px solid var(--border);
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-muted);
   }
-  .refl-bullets li {
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--text-muted);
-    display: flex;
-    gap: 8px;
-    align-items: baseline;
-  }
-  .refl-bullets strong { color: var(--text); font-weight: 700; white-space: nowrap; }
 
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 36px 24px;
-    text-align: center;
-    font-size: 13px;
-    color: var(--text-muted);
-    background: var(--surface);
-    margin-top: 20px;
+  /* 4-Row Reflection Ledger */
+  .ledger { border: 1px solid var(--line); background: var(--surface); }
+  .ledger-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    border-bottom: 1px solid var(--line);
   }
-  footer a { color: var(--text); font-weight: 600; text-decoration: none; }
-  footer a:hover { color: var(--accent); }
+  .ledger-row:last-child { border-bottom: none; }
+  @media (max-width: 640px) { .ledger-row { grid-template-columns: 1fr; } }
+
+  .ledger-key {
+    padding: 20px 22px;
+    background: var(--surface-alt);
+    border-right: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  @media (max-width: 640px) { .ledger-key { border-right: none; border-bottom: 1px solid var(--line); padding: 12px 18px; } }
+  .ledger-val {
+    padding: 20px 24px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
 </style>
 </head>
 <body>
-<script>if(localStorage.getItem("bt-theme")==="dark")document.body.classList.add("dark");</script>
-<div class="scroll-line" id="scroll-line"></div>
+<script>if(localStorage.getItem("bt-lay2-theme")==="dark")document.body.classList.add("dark");</script>
+<div class="frame-guides"></div>
 
-<nav>
-  <div class="nav-in">
-    <a class="brand" href="index.html">Benjamin Thach</a>
-    <div class="nav-links">
-      <a class="hide-m" href="index.html">Home</a>
-      <a class="hide-m" href="about.html">About</a>
-      <a class="hide-m" href="project.html">Project Page</a>
-      <a class="active" href="project-reflection.html">Project Reflection</a>
-    </div>
-    <div class="nav-actions">
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
-        <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
-      <a class="nav-cta" href="project.html">Project Page &rarr;</a>
-    </div>
-  </div>
-</nav>
+<header class="masthead">
+  <a class="mast-brand" href="index.html">
+    <span class="mast-square"></span>
+    <span>BENJAMIN THACH</span>
+  </a>
+  <div class="mast-meta">PROJECT REFLECTION // APSC 169</div>
+</header>
 
-<div class="wrap">
-  <a class="back-link" href="project.html">&larr; Back to Project Page</a>
-
-  <header class="refl-head reveal">
-    <div class="eyebrow">&mdash; APSC 169 &middot; Modular Electric Bus System</div>
-    <h1 class="refl-title">Personal Reflection</h1>
-    <p class="refl-sub">
+<main class="container">
+  <section class="refl-top anim">
+    <div class="bp-tag">APSC 169 // MODULAR ELECTRIC BUS SYSTEM</div>
+    <h1 class="refl-h1">Personal Reflection</h1>
+    <p class="refl-lead">
       Reflecting on my experiences throughout the engineering design process, the challenges I faced, and how this project will greatly benefit my future as an engineering student.
     </p>
-  </header>
+  </section>
 
-  <div class="refl-card reveal">
-    <div class="refl-video">
-      <!-- REPLACE: Swap YOUR_REFLECTION_VIDEO_ID with Benjamin's YouTube reflection video ID -->
+  <div class="cinema-box anim">
+    <div class="cinema-frame">
+      <!-- REPLACE: Swap YOUR_REFLECTION_VIDEO_ID with Benjamin's YouTube video ID -->
       <iframe
         src="https://www.youtube.com/embed/YOUR_REFLECTION_VIDEO_ID"
         title="APSC 169 Reflection Video — Benjamin Thach (Ben)"
@@ -274,35 +247,53 @@
         allowfullscreen>
       </iframe>
     </div>
-    <ul class="refl-bullets">
-      <li><strong>What?</strong> Learned how iterative prototyping and structured CAD modeling turn a broad transit concept into a workable design.</li>
-      <li><strong>So What?</strong> Every structural and coupling trade-off directly shapes rider safety, reliability, and real-world feasibility.</li>
-      <li><strong>Now What?</strong> Will apply early requirement validation and rapid low-fidelity testing to future civil and structural projects.</li>
-      <li><strong>Information Gap:</strong> Bridged unknowns in articulation clearance and modular coupling through transit specs and peer feedback.</li>
-    </ul>
+    <div class="cinema-bar">
+      <span>APSC 169 REFLECTION VIDEO &middot; BENJAMIN THACH (BEN)</span>
+      <span>TEAM F8 &middot; 2026</span>
+    </div>
   </div>
-</div>
 
-<footer>
-  Benjamin Thach &middot; <a href="index.html">Home</a> &middot; <a href="about.html">About</a> &middot; <a href="project.html">Project Page</a> &middot; <a href="project-reflection.html">Project Reflection</a>
-</footer>
+  <div class="ledger anim">
+    <div class="ledger-row">
+      <div class="ledger-key">01 // WHAT?</div>
+      <div class="ledger-val">Learned how iterative prototyping and dimensional CAD modeling turn a broad transit concept into a workable engineering solution.</div>
+    </div>
+    <div class="ledger-row">
+      <div class="ledger-key">02 // SO WHAT?</div>
+      <div class="ledger-val">Every geometric and mechanical trade-off—from coupling span to turning clearance—directly impacts rider safety and real-world feasibility.</div>
+    </div>
+    <div class="ledger-row">
+      <div class="ledger-key">03 // NOW WHAT?</div>
+      <div class="ledger-val">I will bring structured requirement validation, clear team communication, and early prototyping into future civil and structural projects.</div>
+    </div>
+    <div class="ledger-row">
+      <div class="ledger-key">04 // INFORMATION GAP</div>
+      <div class="ledger-val">Bridged unknowns in urban articulation envelopes and automated coupling mechanisms by researching transit specs and consulting peers.</div>
+    </div>
+  </div>
+</main>
+
+<nav class="dock" aria-label="Primary navigation">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="project.html">Project Page</a>
+  <a class="active" href="project-reflection.html">Reflection</a>
+  <span class="dock-sep"></span>
+  <button class="dock-theme" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+    <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+</nav>
 
 <script>
-  const scrollLine = document.getElementById("scroll-line");
-  window.addEventListener("scroll", () => {
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    scrollLine.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + "%";
-  }, { passive: true });
-
   const obs = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add("v");
+        entry.target.classList.add("in");
         obs.unobserve(entry.target);
       }
     });
   }, { threshold: 0.1 });
-  document.querySelectorAll(".reveal").forEach((el, idx) => {
+  document.querySelectorAll(".anim").forEach((el, idx) => {
     el.style.transitionDelay = (idx % 3) * 0.08 + "s";
     obs.observe(el);
   });
@@ -312,15 +303,15 @@
     const icon = document.getElementById("theme-icon");
     const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
     const sunSVG = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
-    function applyTheme(isDark) {
-      document.body.classList.toggle("dark", isDark);
-      icon.innerHTML = isDark ? sunSVG : moonSVG;
+    function applyTheme(dark) {
+      document.body.classList.toggle("dark", dark);
+      icon.innerHTML = dark ? sunSVG : moonSVG;
     }
-    applyTheme(localStorage.getItem("bt-theme") === "dark");
+    applyTheme(localStorage.getItem("bt-lay2-theme") === "dark");
     btn.addEventListener("click", () => {
       const next = !document.body.classList.contains("dark");
       applyTheme(next);
-      localStorage.setItem("bt-theme", next ? "dark" : "light");
+      localStorage.setItem("bt-lay2-theme", next ? "dark" : "light");
     });
   })();
 </script>
